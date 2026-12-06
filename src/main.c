@@ -50,6 +50,10 @@
 #define BTN_PORT GPIOB
 #define BTN_PIN  GPIO_PIN_7
 
+//makro pro tlačítko na kalibrační režim
+#define KALIBRACE_PORT GPIOF
+#define KALIBRACE_PIN GPIO_PIN_7
+
  
 void init(void)
 {
@@ -59,6 +63,8 @@ void init(void)
     //tlačítko pro režimy a gesta
     GPIO_Init(BTN_PORT, BTN_PIN, GPIO_MODE_IN_PU_NO_IT);
     GPIO_Init(GESTO_PORT, GESTO_PIN, GPIO_MODE_IN_PU_NO_IT);
+    
+    GPIO_Init(KALIBRACE_PORT,KALIBRACE_PIN,GPIO_MODE_IN_PU_IT);
 
     //Inicializace pinů pro prsty
     GPIO_Init(Prstenicek_pwm_port, Prstenicek_pwm_pin, GPIO_MODE_OUT_PP_LOW_SLOW);
@@ -251,7 +257,7 @@ int main(void)
 
             //zatím jenom 2 režimy, gesta a manuální
 
-            if(rezim > 1){
+            if(rezim > 2){
                 rezim=0;
             }
 
@@ -456,6 +462,11 @@ int main(void)
             }
             
 
+
+        }
+
+        if(rezim ==2){  //Kalibrační režim
+            
 
         }
 
